@@ -1,48 +1,89 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { navList } from '../../data/Data'
-import { Link } from 'react-router-dom'
 import './header.css'
-import { Card } from './Card';
-
+import { Card } from './Card'
+import { WishlistDrawer } from './WishlistDrawer'
 
 export default function Header() {
-    const [show , setShow] = useState(false);
-    window.addEventListener("scroll",()=>{
-        const header= document.querySelector(".header");
-        header.classList.toggle("active",window.scrollY>100 )
-    })
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 100)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [location.pathname])
+
+  const handleSearch = (event) => {
+    event.preventDefault()
+    const query = searchTerm.trim()
+    navigate(query ? `/shop?search=${encodeURIComponent(query)}` : '/shop')
+  }
+
   return (
-    <>
-        <header className='header'>
-            <div className="container paddingTB flexSB">
-                <div className="loge">
-                    <img src="./images/logo.png" alt="loge" />
-                </div>
-                <div className="nav utext">
-                    <ul className={show ? "mobile-nav" : "flexSB"}>
-                        {navList.map((nav,index) =>(
-                            <li key={index} className='mlr'>
-                                <Link to={nav.path}>{nav.text}</Link>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <div className="search flexSB">
-                    <input type="text" placeholder='search Keywords' />
-                    <i className='fa fa-search'></i>
-                </div>
-                <div className="shop flexSB">
-                    <Card/>
-                    <div className="cart">
-                        <i className='fa fa-heart icon'></i>
-                        <span>0</span>
-                    </div>
-                </div>
-                <div className="toggle" onClick={()=>setShow (!show)}>
-                    <button>{show? <i className='fa fa-times icon'></i> : <i className='fa fa-bars icon'></i> }</button>
-                </div>
-            </div>
-        </header>
-    </>
+    <header className={`header${isScrolled ? ' active' : ''}`}>
+      <div className="container paddingTB flexSB">
+        <div className="logo">
+          <Link to="/" aria-label="FoodBaz Home">
+            <img src="/images/logo.png" alt="FoodBaz" />
+          </Link>
+        </div>
+
+        <nav className="nav utext" aria-label="Main navigation">
+          <ul className={mobileMenuOpen ? 'mobile-nav' : 'flexSB'}>
+            {navList.map((nav) => (
+              <li key={nav.path} className="mlr">
+                <Link to={nav.path}>{nav.text}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <form className="search flexSB" onSubmit={handleSearch}>
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder="Search burgers, pizza, drinks..."
+            aria-label="Search menu"
+          />
+          <button type="submit" aria-label="Search">
+            <i className="fa fa-search" aria-hidden="true" />
+          </button>
+        </form>
+
+        <div className="shop flexSB">
+          <Card />
+          <WishlistDrawer />
+        </div>
+
+        <div className="toggle">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? (
+              <i className="fa fa-times icon" aria-hidden="true" />
+            ) : (
+              <i className="fa fa-bars icon" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+    </header>
   )
 }

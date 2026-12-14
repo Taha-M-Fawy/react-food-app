@@ -1,6 +1,6 @@
 .discount {
   height: 60vh;
-  background-image: url("../../../../public/images/offer_bg.jpg");
+  background-image: url("/images/offer_bg.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   color: #fff;

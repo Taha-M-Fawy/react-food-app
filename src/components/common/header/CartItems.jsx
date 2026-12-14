@@ -1,43 +1,63 @@
- import React from 'react'
-import { useDispatch } from 'react-redux';
-import { cartActions } from '../../../store/cartSlice';
- 
- export const CartItems = ({id , cover , name, price , quantity, totalPrice }) => {
+import React from 'react'
+import { useDispatch } from 'react-redux'
+import { cartActions } from '../../../store/cartSlice'
 
-   const dispatch = useDispatch(); 
+export const CartItems = ({ id, cover, name, price, quantity, totalPrice }) => {
+  const dispatch = useDispatch()
 
-    const incCartitems =()=> {
-        dispatch(cartActions.addToCart({id , name , price}));
-    };
-    const desCartitems =()=> {
-        dispatch(cartActions.removeFromCart(id));
-    };
+  const increaseCartItem = () => {
+    dispatch(cartActions.addToCart({ id, name, price, cover }))
+  }
 
-   return (
-     <>
+  const decreaseCartItem = () => {
+    dispatch(cartActions.removeFromCart(id))
+  }
 
-        <div className="cardList" key={id}>
-            <div className="cartContent">
-                <div className="img">
-                    <img src={cover} alt="" />
-                    <button className="remove flexCanter"><i className="fa-solid fa-x"></i></button>
-                </div>
-                <div className="details">
-                    <p>{name}</p>
-                    <label htmlFor="">Unit Price ${price}</label>
-
-                    <div className="price flexSB">
-                        <div className="qyt">
-                            <button className='plus' onClick={incCartitems}><i className="fa-solid fa-plus"></i></button>
-                            <button className='plus'>{quantity}</button>
-                            <button className='plus' onClick={desCartitems}><i className="fa-solid fa-minus"></i></button>
-                        </div>
-                        <div className="priceTitle">{totalPrice}</div>
-                    </div>
-                </div>
-            </div>
+  return (
+    <div className="cardList">
+      <div className="cartContent">
+        <div className="img">
+          <img src={cover} alt={name} />
+          <button
+            type="button"
+            className="remove flexCenter"
+            onClick={() => dispatch(cartActions.removeItem(id))}
+            aria-label={`Remove ${name}`}
+          >
+            <i className="fa-solid fa-x" aria-hidden="true" />
+          </button>
         </div>
-     </>
-   )
- }
- 
+
+        <div className="details">
+          <p>{name}</p>
+          <span className="unit-price">Unit Price: {Number(price).toFixed(2)} EGP</span>
+
+          <div className="price flexSB">
+            <div className="qty">
+              <button
+                type="button"
+                className="plus"
+                onClick={increaseCartItem}
+                aria-label={`Increase quantity of ${name}`}
+              >
+                <i className="fa-solid fa-plus" aria-hidden="true" />
+              </button>
+              <span className="qty-count" aria-label={`Quantity ${quantity}`}>
+                {quantity}
+              </span>
+              <button
+                type="button"
+                className="minus"
+                onClick={decreaseCartItem}
+                aria-label={`Decrease quantity of ${name}`}
+              >
+                <i className="fa-solid fa-minus" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="priceTitle">{Number(totalPrice).toFixed(2)} EGP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

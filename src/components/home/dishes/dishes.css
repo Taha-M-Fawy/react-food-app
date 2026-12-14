@@ -13,7 +13,8 @@
   transition: 0.5s;
 }
 
-.dishes button:hover {
+.dishes button:hover,
+.dishes button.active-tab {
   background: #ff8e28;
   color: #fff;
 }
@@ -43,6 +44,15 @@
 .dishes label {
   color: crimson;
 }
+.products-message {
+  padding: 30px 0;
+  text-align: center;
+  color: #666;
+}
+.products-more {
+  margin-top: 35px;
+  text-align: center;
+}
 @media screen and (max-width: 800px) {
   .dishes button {
     margin-bottom: 20px;
@@ -64,4 +74,43 @@
 .product .boxs {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+.product-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.product-category-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: #ff8e28;
+  background: #fff4ea;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.product .wishlist-toggle-btn {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf7f2;
+  color: #666;
+  cursor: pointer;
+}
+.product .wishlist-toggle-btn.is-active,
+.product .wishlist-toggle-btn:hover {
+  background: #ffe8e8;
+  color: crimson;
+}
+.dish-price {
+  display: block;
+  color: crimson;
+  font-weight: 600;
+  margin-left: 0;
 }

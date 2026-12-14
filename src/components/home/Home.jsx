@@ -1,5 +1,4 @@
 import React from 'react'
-import Header from '../common/header/Header'
 import Hero from './hero/Hero';
 import  Menu  from './menu/Menu';
 import Offer from './offer/Offer';

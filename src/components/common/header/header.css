@@ -11,6 +11,18 @@ header a:hover {
   width: 300px;
   border-radius: 5px;
 }
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.search button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #1e1d23;
+}
 .cart {
   position: relative;
 }
@@ -27,7 +39,7 @@ header a:hover {
   border-radius: 45px;
   background-color: #ff8e28;
 }
-header .conatiner {
+header .container {
   position: relative;
 }
 /*header::after {
@@ -92,7 +104,7 @@ header.active {
   position: fixed;
   top: 0;
   left: 0;
-  width: 90vw;
+  width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.4);
   z-index: 77;
@@ -101,12 +113,40 @@ header.active {
   position: fixed;
   top: 0;
   right: 0;
-  width: 450px;
+  width: min(450px, 100vw);
   height: 100vh;
   padding: 20px;
   background: #fff;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 8%);
+  box-shadow: 0 2px 16px rgb(0 0 0 / 12%);
   z-index: 88;
+  display: flex;
+  flex-direction: column;
+}
+.drawer-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0ece6;
+}
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+.flexCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-confirmation {
+  background: #eefaf3;
+  border: 1px solid #00a850;
+  color: #155724;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.order-confirmation p {
+  color: #155724;
+  margin: 4px 0;
 }
 .cardhide {
   display: none;
@@ -116,31 +156,74 @@ header.active {
 }
 .emptyCard {
   text-align: center;
+  padding: 40px 16px;
 }
-.emptyCard img {
-  width: 70%;
-  margin: auto;
-  margin-bottom: 20px;
+.emptyCard p {
+  margin-bottom: 24px;
 }
 
 .checkOut {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  margin: 30px;
-  width: 88%;
+  padding-top: 16px;
+  border-top: 1px solid #f0ece6;
+  width: 100%;
 }
 .checkOut button {
-  padding: 20px;
+  padding: 16px 20px;
   background: #00a850;
   width: 100%;
   color: #fff;
   border-radius: 10px;
-  font-size: 17px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }
 .checkOut button:disabled {
   background: #7a7a7a;
-  cursor: none;
+  cursor: not-allowed;
+}
+.checkout-inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.checkout-inline-form input,
+.checkout-inline-form textarea {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #faf7f2;
+  font-size: 14px;
+  font-family: inherit;
+  width: 100%;
+  resize: vertical;
+}
+.checkout-error {
+  color: #c62828;
+  font-size: 13px;
+}
+.checkout-actions {
+  display: flex;
+  gap: 10px;
+}
+.checkout-actions .checkout-cancel {
+  background: #e5e5e5;
+  color: #1e1d23;
+  width: auto;
+  padding: 14px 18px;
+}
+.wishlist-item-actions {
+  margin-top: 10px;
+}
+.cartContent .details .wishlist-add-btn {
+  width: auto;
+  height: auto;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #00a850;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
 .checkOut button span {
   margin-right: 80px;
@@ -198,14 +281,26 @@ header.active {
   width: 100%;
   height: 100%;
 }
+.cartContent .details .unit-price,
 .cartContent .details label {
   display: block;
-  margin: 10px 0;
+  margin: 8px 0;
+  font-size: 13px;
+  color: #666;
 }
 .cartContent .details .qty {
+  display: inline-flex;
+  align-items: center;
   background-color: #212121;
   border-radius: 5px;
   box-shadow: 0 2px 4px rgb(0 0 0 / 8%);
+}
+.cartContent .details .qty-count {
+  min-width: 32px;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .cartContent .details button {

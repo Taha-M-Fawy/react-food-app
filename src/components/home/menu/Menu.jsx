@@ -1,30 +1,35 @@
- import React from 'react'
- import './menu.css'
+import React from 'react'
+import { Link } from 'react-router-dom'
+import './menu.css'
 import Heading from '../../common/Heading'
-import { menu } from '../../data/Data'
-export default function Menu(){
-   return (
-    <>
-        <section className='menu'>
-            <div className="scontainer">
-                <Heading subtitle = "Our Popular Menu" title="WENT TO EAT?" />
+import { menuCategoriesPreview } from '../../data/Data'
 
-                <div className="content grid">
-                    {menu.map((items, index) =>(
-                        <div className="box" key={index}>
-                            <div className="id flexSB">
-                                <span>{items.icon}</span>
-                                <h1>0{items.id}</h1>
-                            </div>
-                            <h3>{items.title}</h3>
-                            <p>{items.desc}</p>
-                            <img src={items.cover} alt="" />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    </>
-   )
- }
- 
+export default function Menu() {
+  return (
+    <section id="menu" className="menu">
+      <div className="scontainer">
+        <Heading subtitle="Our Popular Menu" title="WHAT WOULD YOU LIKE?" />
+
+        <div className="content grid">
+          {menuCategoriesPreview.map((item) => (
+            <Link
+              to={`/shop?category=${encodeURIComponent(item.category)}`}
+              className="box"
+              key={item.id}
+            >
+              <div className="id flexSB">
+                <span>
+                  <i className={item.iconClass} aria-hidden="true" />
+                </span>
+                <h1>0{item.id}</h1>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <img src={item.cover} alt={item.title} />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

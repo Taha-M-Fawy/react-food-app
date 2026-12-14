@@ -1,49 +1,85 @@
- import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Heading from '../../common/Heading'
-import { dishes } from '../../data/Data'
+import MenuSkeleton from '../../common/MenuSkeleton'
 import DishesProduct from './DishesProduct'
 import './dishes.css'
- export default function Dishes(){
+import { useProducts } from '../../../context/ProductsContext'
 
-  const[menuItem , setMenuItems]= useState(dishes);
+export default function Dishes() {
+  const { products, categories, loading, error, reload } = useProducts()
+  const [activeCategory, setActiveCategory] = useState('ALL')
 
-  const filterItem = (category)=> {
-    const newItems = dishes.filter((item)=> item.category === category);
-    setMenuItems(newItems);
-
-    if(category == "all")
-    {
-      setMenuItems(dishes);
-      return; 
+  const visibleProducts = useMemo(() => {
+    if (activeCategory === 'ALL') {
+      const byCategory = categories
+        .filter((cat) => cat !== 'ALL')
+        .flatMap((cat) => products.filter((item) => item.category === cat).slice(0, 2))
+      return byCategory.slice(0, 6)
     }
-  };
+    return products.filter((item) => item.category === activeCategory).slice(0, 6)
+  }, [products, categories, activeCategory])
 
+  return (
+    <section className="dishes">
+      <div className="scontainer">
+        <Heading subtitle="Popular Dishes" title="POPULAR DISHES" />
 
+        <div className="button" role="tablist" aria-label="Menu categories">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === category}
+              onClick={() => setActiveCategory(category)}
+              className={`btn1${activeCategory === category ? ' active-tab' : ''}`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
 
-   return (
-     <>
-       <section className='dishes'>
-            <div className="scontainer">
-                <Heading subtitle="Popular dishes" title="POPULAR DISHES"/>
+        {loading && <MenuSkeleton count={6} />}
 
-                <div className="button">
-                    <button onClick={() => filterItem("all")} className='btn1'>all</button>
-                    <button onClick={() => filterItem("BURGER")} className='btn1'>BURGER</button>
-                    <button onClick={() => filterItem("PIZZA")} className='btn1'>PIZZA</button>
-                    <button onClick={() => filterItem("DRINK")} className='btn1'>BLUEBERRY SHAKE</button>
-                    <button onClick={() => filterItem("PIZZA")} className='btn1'>CHICKEN CHUP</button>
-                    <button onClick={() => filterItem("BURGER")} className='btn1'>ICE CREAM</button>
-                    <button onClick={() => filterItem("DRINK")} className='btn1'>DRINK</button>
-                </div>
+        {error && (
+          <div className="products-message">
+            <p>{error}</p>
+            <button type="button" className="btn1" onClick={reload}>
+              Retry
+            </button>
+          </div>
+        )}
 
-                <div className="content grid2">
-                    {menuItem.map((item)=>(
-                        <DishesProduct key={item.id} id={item.id} category={item.category} subcategory={item.sub} cover={item.cover} price= {item.price} rate= {item.rate} title={item.title} />
-                    ))}
-                </div>
-            </div>
-       </section>
-     </>
-   )
- }
- 
+        {!loading && !error && (
+          <div className="content grid2">
+            {visibleProducts.map((item) => (
+              <DishesProduct
+                key={item.id}
+                id={item.id}
+                category={item.category}
+                subcategory={item.subcategory}
+                cover={item.cover}
+                price={item.price}
+                rate={item.rate}
+                title={item.title}
+                in_stock={item.in_stock}
+              />
+            ))}
+          </div>
+        )}
+
+        {!loading && !error && (
+          <div className="products-more">
+            <Link
+              to={activeCategory === 'ALL' ? '/shop' : `/shop?category=${activeCategory}`}
+              className="btn1"
+            >
+              View Full Menu
+            </Link>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

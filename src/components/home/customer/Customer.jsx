@@ -1,49 +1,54 @@
- import React from 'react'
- import './customer.css'
+import React from 'react'
+import './customer.css'
 import Heading from '../../common/Heading'
-import { cdata, customer } from '../../data/Data'
- export default function Customer()  {
-   return (
-     <>
-        <section className='customer'>
-            <div className="scontainer flexSB">
-                <div className="left row">
-                    <Heading subtitle="Customer Feedback" title="WHAT DO OUR CLIENTS SAY?" />
-                    <p>Rorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ore eu fuulla pariatur. Excepteur sint occaecat cupidatat non proideney.</p>
+import StarRating from '../../common/StarRating'
+import { customerReviews, restaurantStats } from '../../data/Data'
 
-                     <div className="leftContent grid2">
-                        {cdata.slice(0,2).map((val,index)=>(
-                            <div className="box" key={index}>
-                                <h1>{val.num}</h1>
-                                <h4>{val.name}</h4>
-                            </div>
-                        ))}
-                    </div>
+export default function Customer() {
+  return (
+    <section className="customer">
+      <div className="scontainer flexSB">
+        <div className="left row">
+          <Heading subtitle="Customer Feedback" title="WHAT DO OUR CLIENTS SAY?" />
+          <p>
+            From late-night cravings to weekend family dinners, thousands of Cairo diners trust
+            FoodBaz for fresh ingredients, bold flavors, and reliable doorstep delivery.
+          </p>
+
+          <div className="leftContent grid2">
+            {restaurantStats.slice(0, 2).map((stat) => (
+              <div className="box" key={stat.name}>
+                <h1>{stat.num}</h1>
+                <h4>{stat.name}</h4>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="right row">
+          {customerReviews.map((review) => (
+            <div className="items" key={review.id}>
+              <div className="img flexSB">
+                <img src={review.cover} alt={review.name} />
+                <span>
+                  <i className="fa fa-quote-right" aria-hidden="true" />
+                </span>
+              </div>
+              <p>{review.desc}</p>
+              <div className="details">
+                <div className="dbox">
+                  <h3>{review.name}</h3>
+                  <span>{review.role}</span>
                 </div>
-                <div className="right row">
-                    {customer.slice(0,2).map((val,index)=>(
-                            <div className="items" key={index}>
-                                <div className="img flexSB">
-                                    <img src={val.cover} alt="" />
-                                    <span>{val.icon}</span>
-                                </div>
-                                <p>{val.desc}</p>
-                                <div className="details">
-                                    <div className="dbox">
-                                        <h3>{val.name}</h3>
-                                        <label htmlFor="">{val.post}</label>
-                                    </div>
-                                     <div className="dbox">
-                                        <span>{val.rate}</span>
-                                        <h4>{val.ratenum}</h4>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
+                <div className="dbox">
+                  <StarRating rating={review.rate} />
+                  <h4>{review.rateLabel}</h4>
                 </div>
+              </div>
             </div>
-        </section>
-     </>
-   )
- }
- 
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
